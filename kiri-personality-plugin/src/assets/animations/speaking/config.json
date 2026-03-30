@@ -1,0 +1,21 @@
+{
+  "state": "speaking",
+  "frames": [
+    "frame_001.png",
+    "frame_002.png",
+    "frame_003.png",
+    "frame_004.png",
+    "frame_005.png",
+    "frame_006.png",
+    "frame_007.png",
+    "frame_008.png"
+  ],
+  "fps": 16,
+  "loop": true,
+  "priority": 50,
+  "metadata": {
+    "description": "Speaking animation - mouth movements synchronized with audio",
+    "author": "Kiri Team",
+    "created": "2024-01-15"
+  }
+}

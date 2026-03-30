@@ -1,0 +1,17 @@
+# Kiri Personality Plugin Dependencies
+# Lightweight - no external UI frameworks required
+
+# Core dependencies (tkinter is built-in with Python)
+# No additional packages required for basic functionality
+
+# Optional: For testing
+# pytest>=7.0.0
+# pytest-cov>=4.0.0
+
+# Note: This plugin uses only Python standard library modules:
+# - tkinter (UI rendering - included with Python)
+# - json (JSON-RPC protocol)
+# - logging (debugging)
+# - threading (async I/O)
+# - pathlib (file paths)
+# - socket (blocked for security)
