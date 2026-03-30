@@ -1,0 +1,19 @@
+{
+  "state": "thinking",
+  "frames": [
+    "frame_001.png",
+    "frame_002.png",
+    "frame_003.png",
+    "frame_004.png",
+    "frame_005.png",
+    "frame_006.png"
+  ],
+  "fps": 12,
+  "loop": true,
+  "priority": 30,
+  "metadata": {
+    "description": "Thinking/processing state - animated gears or sparkles",
+    "author": "Kiri Team",
+    "created": "2024-01-15"
+  }
+}

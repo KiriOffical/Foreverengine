@@ -1,0 +1,65 @@
+{
+  "version": "5.0.0",
+  "name": "Kiri Personality Plugin Assets",
+  "description": "Animation asset manifest for Kiri avatar states",
+  "animations": {
+    "idle": {
+      "frames": [
+        "frame_001.png",
+        "frame_002.png",
+        "frame_003.png",
+        "frame_004.png"
+      ],
+      "fps": 8,
+      "loop": true,
+      "priority": 10
+    },
+    "thinking": {
+      "frames": [
+        "frame_001.png",
+        "frame_002.png",
+        "frame_003.png",
+        "frame_004.png",
+        "frame_005.png",
+        "frame_006.png"
+      ],
+      "fps": 12,
+      "loop": true,
+      "priority": 30
+    },
+    "tip_available": {
+      "frames": [
+        "frame_001.png",
+        "frame_002.png",
+        "frame_003.png",
+        "frame_004.png",
+        "frame_005.png"
+      ],
+      "fps": 15,
+      "loop": true,
+      "priority": 80
+    },
+    "speaking": {
+      "frames": [
+        "frame_001.png",
+        "frame_002.png",
+        "frame_003.png",
+        "frame_004.png",
+        "frame_005.png",
+        "frame_006.png",
+        "frame_007.png",
+        "frame_008.png"
+      ],
+      "fps": 16,
+      "loop": true,
+      "priority": 50
+    }
+  },
+  "metadata": {
+    "canvas_width": 200,
+    "canvas_height": 200,
+    "format": "PNG",
+    "transparency": true,
+    "color_profile": "sRGB"
+  }
+}

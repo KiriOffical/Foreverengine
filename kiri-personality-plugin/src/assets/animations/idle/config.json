@@ -1,0 +1,17 @@
+{
+  "state": "idle",
+  "frames": [
+    "frame_001.png",
+    "frame_002.png",
+    "frame_003.png",
+    "frame_004.png"
+  ],
+  "fps": 8,
+  "loop": true,
+  "priority": 10,
+  "metadata": {
+    "description": "Default idle animation - subtle breathing motion",
+    "author": "Kiri Team",
+    "created": "2024-01-15"
+  }
+}

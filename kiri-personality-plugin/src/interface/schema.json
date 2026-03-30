@@ -1,0 +1,283 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kiri Personality Plugin - Core-to-Plugin Communication Protocol",
+  "description": "JSON-RPC 2.0 based interface for receiving state events from Kiri Core",
+  "version": "5.0.0",
+  
+  "CoreToPluginRequest": {
+    "type": "object",
+    "required": ["jsonrpc", "method", "id"],
+    "properties": {
+      "jsonrpc": {
+        "type": "string",
+        "const": "2.0",
+        "description": "JSON-RPC version identifier"
+      },
+      "method": {
+        "type": "string",
+        "enum": [
+          "set_state",
+          "set_position",
+          "set_opacity",
+          "play_sound",
+          "stop_animation",
+          "shutdown"
+        ],
+        "description": "Method to invoke on the plugin"
+      },
+      "params": {
+        "type": "object",
+        "description": "Method-specific parameters"
+      },
+      "id": {
+        "type": ["string", "integer"],
+        "description": "Request identifier for matching responses"
+      }
+    }
+  },
+  
+  "MethodParameters": {
+    "set_state": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "thinking",
+            "speaking",
+            "listening",
+            "tip_available",
+            "alert",
+            "happy",
+            "confused",
+            "sleeping",
+            "loading"
+          ],
+          "description": "Animation state to activate"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 50,
+          "description": "Priority level (higher overrides lower priority animations)"
+        },
+        "loop": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to loop the animation"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5.0,
+          "default": 1.0,
+          "description": "Playback speed multiplier"
+        }
+      }
+    },
+    
+    "set_position": {
+      "type": "object",
+      "required": ["target"],
+      "properties": {
+        "target": {
+          "type": "object",
+          "required": ["x", "y"],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Normalized X coordinate (0.0 = left edge, 1.0 = right edge)"
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Normalized Y coordinate (0.0 = top edge, 1.0 = bottom edge)"
+            }
+          },
+          "description": "Target position for tip overlay"
+        },
+        "offset_x": {
+          "type": "integer",
+          "default": 0,
+          "description": "Pixel offset from target X"
+        },
+        "offset_y": {
+          "type": "integer",
+          "default": 0,
+          "description": "Pixel offset from target Y"
+        },
+        "animation_duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000,
+          "default": 300,
+          "description": "Duration for smooth transition"
+        }
+      }
+    },
+    
+    "set_opacity": {
+      "type": "object",
+      "required": ["opacity"],
+      "properties": {
+        "opacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Window opacity level"
+        },
+        "transition_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000,
+          "default": 200,
+          "description": "Fade transition duration"
+        }
+      }
+    },
+    
+    "play_sound": {
+      "type": "object",
+      "required": ["sound_id"],
+      "properties": {
+        "sound_id": {
+          "type": "string",
+          "description": "Identifier for sound effect in assets/sounds/"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5,
+          "description": "Playback volume"
+        }
+      }
+    },
+    
+    "stop_animation": {
+      "type": "object",
+      "properties": {
+        "fade_out": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to fade out before stopping"
+        }
+      }
+    },
+    
+    "shutdown": {
+      "type": "object",
+      "properties": {
+        "save_state": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to save current configuration"
+        }
+      }
+    }
+  },
+  
+  "PluginToCoreResponse": {
+    "type": "object",
+    "required": ["jsonrpc", "id"],
+    "properties": {
+      "jsonrpc": {
+        "type": "string",
+        "const": "2.0"
+      },
+      "id": {
+        "type": ["string", "integer"]
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["success", "rendered", "moving", "playing"]
+          },
+          "frame_id": {
+            "type": "string",
+            "description": "Current animation frame identifier"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp of response"
+          }
+        }
+      },
+      "error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "enum": [-32768, -32600, -32601, -32602, -32603],
+            "description": "JSON-RPC error codes"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  
+  "StateEventExample": {
+    "description": "Example: Core sends a tip_available state with position",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "set_state",
+      "params": {
+        "state": "tip_available",
+        "priority": 80,
+        "loop": true,
+        "speed": 1.2
+      },
+      "id": "req_001"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": "req_001",
+      "result": {
+        "status": "rendered",
+        "frame_id": "tip_available_frame_001",
+        "timestamp": "2024-01-15T10:30:00Z"
+      }
+    }
+  },
+  
+  "PositionEventExample": {
+    "description": "Example: Core moves avatar to screen position for tip",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "set_position",
+      "params": {
+        "target": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "offset_x": 50,
+        "offset_y": -30,
+        "animation_duration_ms": 250
+      },
+      "id": "req_002"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": "req_002",
+      "result": {
+        "status": "moving",
+        "timestamp": "2024-01-15T10:30:01Z"
+      }
+    }
+  }
+}
